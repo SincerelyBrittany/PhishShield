@@ -1,54 +1,64 @@
-# React + TypeScript + Vite
+# 🛡️ PhishShield Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This is the frontend for **PhishShield**, a cybersecurity awareness app built with **React**, **TypeScript**, and **Vite**. It connects to the Flask backend to power an interactive phishing quiz, a keyword dashboard, and an info hub.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Getting Started
 
-## Expanding the ESLint configuration
+### 1. Navigate to the frontend directory
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+```bash
+cd Frontend
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 2. Install dependencies
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config({
-  plugins: {
-    // Add the react-x and react-dom plugins
-    'react-x': reactX,
-    'react-dom': reactDom,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended typescript rules
-    ...reactX.configs['recommended-typescript'].rules,
-    ...reactDom.configs.recommended.rules,
-  },
-})
+```bash
+npm install
 ```
+
+### 3. Start the development server
+
+```bash
+npm run dev
+```
+
+The app will be available at **http://localhost:5173** (or the port shown in your terminal).
+
+> Make sure the Flask backend is running at `http://127.0.0.1:5000` before using the app. See the [Backend README](../Backend/README.md) for setup instructions.
+
+---
+
+## 📁 Project Structure
+
+```
+Frontend/
+├── src/
+│   ├── App.jsx        # Root component and routing
+│   ├── App.css        # Global styles
+│   ├── main.tsx       # App entry point
+│   └── assets/        # Static assets
+├── index.html
+├── package.json
+└── vite.config.ts
+```
+
+---
+
+## 🔧 Available Scripts
+
+| Command | Description |
+|---|---|
+| `npm run dev` | Start the development server with hot reload |
+| `npm run build` | Build for production |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run ESLint |
+
+---
+
+## 🌐 Features
+
+- **Phishing Quiz** — Interactive questions simulating real phishing scenarios; shows missed red flags after submission
+- **Keyword Dashboard** — Displays the most common phishing terms from real datasets, labeled "Common Threat" when frequency is high
+- **Info Hub** — Best practices and links to official resources (FTC, CISA)
